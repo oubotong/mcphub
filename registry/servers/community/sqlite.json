@@ -1,0 +1,32 @@
+{
+  "name": "@community/sqlite",
+  "displayName": "SQLite",
+  "description": "Query and manage SQLite databases. Perfect for local data storage.",
+  "descriptionZh": "查询和管理SQLite数据库。适合本地数据存储。",
+  "version": "1.0.0",
+  "runtime": "python",
+  "entry": "main.py",
+  "repository": "https://github.com/mcp-community/sqlite",
+  "license": "MIT",
+  "author": {
+    "name": "MCP Community",
+    "url": "https://github.com/mcp-community"
+  },
+  "category": "database",
+  "tools": [
+    "query",
+    "list_tables",
+    "create_table",
+    "insert",
+    "describe"
+  ],
+  "resources": [],
+  "prompts": [],
+  "permissions": [
+    "filesystem:read",
+    "filesystem:write"
+  ],
+  "env": [],
+  "clients": ["claude-desktop", "cursor"],
+  "tags": ["database", "sql", "local"]
+}

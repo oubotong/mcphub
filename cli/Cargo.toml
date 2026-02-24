@@ -1,0 +1,64 @@
+[package]
+name = "mcphub"
+version = "0.1.0"
+edition = "2021"
+description = "MCP Hub CLI - Discover, install, and manage MCP Servers"
+authors = ["MCP Hub Team"]
+license = "MIT"
+repository = "https://github.com/mcphub/mcphub"
+
+[[bin]]
+name = "mcphub"
+path = "src/main.rs"
+
+[dependencies]
+# CLI framework
+clap = { version = "4.5", features = ["derive", "env"] }
+
+# Async runtime
+tokio = { version = "1.36", features = ["full"] }
+
+# HTTP client
+reqwest = { version = "0.12", features = ["json", "rustls-tls", "multipart"], default-features = false }
+
+# JSON handling
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# File system
+dirs = "5.0"
+walkdir = "2.4"
+
+# Terminal UI
+colored = "2.1"
+indicatif = "0.17"
+dialoguer = "0.11"
+
+# Semver for version handling
+semver = "1.0"
+
+# URL handling
+url = "2.5"
+
+# TOML config parsing
+toml = "0.8"
+
+# SHA256 for checksums
+sha2 = "0.10"
+hex = "0.4"
+
+# Archive handling
+tar = "0.4"
+flate2 = "1.0"
+
+# Chrono for timestamps
+chrono = { version = "0.4", features = ["serde"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

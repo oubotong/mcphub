@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8B5CF6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="56" fill="url(#grad)"/>
+  
+  <!-- Plug icon -->
+  <g fill="white">
+    <!-- Plug prongs -->
+    <rect x="40" y="28" width="8" height="24" rx="2"/>
+    <rect x="72" y="28" width="8" height="24" rx="2"/>
+    
+    <!-- Plug body -->
+    <rect x="32" y="48" width="56" height="32" rx="6"/>
+    
+    <!-- Plug cord -->
+    <rect x="52" y="80" width="16" height="12" rx="2"/>
+    <path d="M52 92 L52 98 Q60 106 68 98 L68 92" fill="white"/>
+  </g>
+  
+  <!-- MCP text -->
+  <text x="60" y="68" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="url(#grad)" text-anchor="middle">MCP</text>
+</svg>

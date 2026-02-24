@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MCP Server Registry Entry",
+  "description": "Schema for MCP Hub server registry entries",
+  "type": "object",
+  "required": ["name", "displayName", "description", "version", "runtime", "entry", "repository", "license", "author", "category", "tools"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^@[a-z0-9-]+/[a-z0-9-]+$",
+      "description": "Scoped package name (e.g., @official/filesystem)"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50,
+      "description": "Human-readable display name"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200,
+      "description": "Short description in English"
+    },
+    "descriptionZh": {
+      "type": "string",
+      "description": "Optional Chinese description"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version (e.g., 1.0.0)"
+    },
+    "runtime": {
+      "type": "string",
+      "enum": ["node", "python", "rust", "go", "other"],
+      "description": "Runtime environment"
+    },
+    "entry": {
+      "type": "string",
+      "description": "Entry point file or command"
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri",
+      "description": "Source code repository URL"
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "description": "Project homepage URL"
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier"
+    },
+    "author": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "email": { "type": "string", "format": "email" }
+      }
+    },
+    "category": {
+      "type": "string",
+      "enum": ["cloud", "filesystem", "database", "network", "devtools", "productivity", "smarthome", "creative"],
+      "description": "Primary category"
+    },
+    "tools": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "List of MCP tools provided"
+    },
+    "resources": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of MCP resources provided"
+    },
+    "prompts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of MCP prompts provided"
+    },
+    "permissions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Required permissions"
+    },
+    "env": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Required environment variables"
+    },
+    "clients": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["claude-desktop", "cursor", "openclaw", "windsurf", "continue"]
+      },
+      "description": "Supported AI clients"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Search tags"
+    }
+  }
+}

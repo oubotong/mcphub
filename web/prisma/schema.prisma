@@ -1,0 +1,203 @@
+// MCP Hub Database Schema
+// Prisma schema for the MCP Server marketplace
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// User Model - Developers and Users
+// ============================================
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  username      String    @unique
+  displayName   String?
+  avatarUrl     String?
+  bio           String?
+  githubId      String?   @unique
+  githubUrl     String?
+  isVerified    Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  servers       Server[]  @relation("ServerAuthor")
+  reviews       Review[]
+  downloads     Download[]
+
+  @@index([email])
+  @@index([username])
+}
+
+// ============================================
+// Category Model - Server Categories
+// ============================================
+model Category {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  nameZh      String   // Chinese name
+  description String?
+  icon        String   // Emoji or icon name
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  // Relations
+  servers     Server[]
+
+  @@index([slug])
+}
+
+// ============================================
+// Server Model - MCP Server Metadata
+// ============================================
+model Server {
+  id              String   @id @default(cuid())
+  name            String   @unique  // e.g., @official/google-drive
+  displayName     String            // e.g., Google Drive
+  description     String
+  descriptionZh   String?           // Chinese description
+  version         String
+  runtime         String            // node, python, rust, etc.
+  entry           String            // Entry point file
+  repository      String?           // GitHub URL
+  homepage        String?
+  license         String   @default("MIT")
+  
+  // MCP Capabilities
+  tools           String   @default("[]")     // JSON array of tool names
+  resources       String   @default("[]")     // JSON array of resource names
+  prompts         String   @default("[]")     // JSON array of prompt names
+  
+  // Permissions required
+  permissions     String   @default("[]")     // JSON array of permission strings
+  
+  // Environment variables needed
+  envVars         String   @default("[]")     // JSON array of env var names
+  
+  // Supported AI clients
+  clients         String   @default("[]")     // JSON array: claude-desktop, cursor, openclaw, etc.
+  
+  // Trust level
+  trustLevel      String   @default("community")  // official, verified, community
+  
+  // Stats
+  downloadCount   Int      @default(0)
+  weeklyDownloads Int      @default(0)
+  rating          Float    @default(0)
+  reviewCount     Int      @default(0)
+  
+  // Flags
+  isPublished     Boolean  @default(true)
+  isDeprecated    Boolean  @default(false)
+  
+  // Timestamps
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  publishedAt     DateTime?
+
+  // Relations
+  authorId        String
+  author          User     @relation("ServerAuthor", fields: [authorId], references: [id])
+  categoryId      String?
+  category        Category? @relation(fields: [categoryId], references: [id])
+  versions        ServerVersion[]
+  reviews         Review[]
+  downloads       Download[]
+  tags            ServerTag[]
+
+  @@index([name])
+  @@index([authorId])
+  @@index([categoryId])
+  @@index([trustLevel])
+  @@index([downloadCount])
+}
+
+// ============================================
+// ServerVersion Model - Version History
+// ============================================
+model ServerVersion {
+  id          String   @id @default(cuid())
+  version     String
+  changelog   String?
+  packageUrl  String?  // Download URL
+  checksum    String?  // SHA256 hash
+  size        Int?     // Package size in bytes
+  createdAt   DateTime @default(now())
+  
+  // Relations
+  serverId    String
+  server      Server   @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+  @@unique([serverId, version])
+  @@index([serverId])
+}
+
+// ============================================
+// Tag Model - Server Tags
+// ============================================
+model Tag {
+  id        String      @id @default(cuid())
+  name      String      @unique
+  servers   ServerTag[]
+
+  @@index([name])
+}
+
+model ServerTag {
+  serverId  String
+  tagId     String
+  server    Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  tag       Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([serverId, tagId])
+}
+
+// ============================================
+// Review Model - User Reviews
+// ============================================
+model Review {
+  id        String   @id @default(cuid())
+  rating    Int      // 1-5 stars
+  title     String?
+  content   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  serverId  String
+  server    Server   @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, serverId])  // One review per user per server
+  @@index([serverId])
+  @@index([userId])
+}
+
+// ============================================
+// Download Model - Download Tracking
+// ============================================
+model Download {
+  id         String   @id @default(cuid())
+  version    String
+  cliVersion String?
+  os         String?  // darwin, linux, windows
+  arch       String?  // x64, arm64
+  createdAt  DateTime @default(now())
+
+  // Relations
+  serverId   String
+  server     Server   @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id])
+
+  @@index([serverId])
+  @@index([createdAt])
+}

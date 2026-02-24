@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema.json",
+  "name": "@username/server-name",
+  "displayName": "Server Display Name",
+  "description": "A short description of what this MCP server does.",
+  "descriptionZh": "（可选）中文描述",
+  "version": "1.0.0",
+  "runtime": "node | python | rust | go",
+  "entry": "dist/index.js | main.py | binary",
+  "repository": "https://github.com/username/repo",
+  "homepage": "https://example.com",
+  "license": "MIT",
+  "author": {
+    "name": "Your Name",
+    "url": "https://github.com/username",
+    "email": "optional@email.com"
+  },
+  "category": "cloud | filesystem | database | network | devtools | productivity",
+  "tools": [
+    "tool_name_1",
+    "tool_name_2"
+  ],
+  "resources": [],
+  "prompts": [],
+  "permissions": [
+    "filesystem:read",
+    "filesystem:write",
+    "network:outbound:api.example.com",
+    "process:exec:docker"
+  ],
+  "env": [
+    "API_KEY",
+    "SECRET_TOKEN"
+  ],
+  "clients": ["claude-desktop", "cursor", "openclaw"],
+  "tags": ["tag1", "tag2"]
+}

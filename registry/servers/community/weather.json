@@ -1,0 +1,29 @@
+{
+  "name": "@community/weather",
+  "displayName": "Weather",
+  "description": "Get weather information for any location. Current conditions and forecasts.",
+  "descriptionZh": "获取任何位置的天气信息。当前天气和天气预报。",
+  "version": "1.0.3",
+  "runtime": "python",
+  "entry": "main.py",
+  "repository": "https://github.com/mcp-community/weather",
+  "license": "MIT",
+  "author": {
+    "name": "MCP Community",
+    "url": "https://github.com/mcp-community"
+  },
+  "category": "network",
+  "tools": [
+    "get_weather",
+    "get_forecast",
+    "get_alerts"
+  ],
+  "resources": [],
+  "prompts": [],
+  "permissions": [
+    "network:outbound:api.openweathermap.org"
+  ],
+  "env": ["WEATHER_API_KEY"],
+  "clients": ["claude-desktop", "cursor"],
+  "tags": ["weather", "api", "forecast"]
+}

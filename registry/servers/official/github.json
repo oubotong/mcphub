@@ -1,0 +1,32 @@
+{
+  "name": "@official/github",
+  "displayName": "GitHub",
+  "description": "Manage your GitHub repositories. Create issues, pull requests, and more.",
+  "descriptionZh": "管理你的GitHub仓库。创建issue、pull request等。",
+  "version": "1.5.0",
+  "runtime": "node",
+  "entry": "dist/index.js",
+  "repository": "https://github.com/modelcontextprotocol/servers",
+  "homepage": "https://modelcontextprotocol.io",
+  "license": "MIT",
+  "author": {
+    "name": "Anthropic",
+    "url": "https://anthropic.com"
+  },
+  "category": "devtools",
+  "tools": [
+    "list_repos",
+    "create_issue",
+    "create_pr",
+    "get_file_contents",
+    "search_code"
+  ],
+  "resources": [],
+  "prompts": [],
+  "permissions": [
+    "network:outbound:api.github.com"
+  ],
+  "env": ["GITHUB_TOKEN"],
+  "clients": ["claude-desktop", "cursor", "openclaw"],
+  "tags": ["git", "devtools", "code"]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@official/filesystem",
+  "displayName": "Filesystem",
+  "description": "Read, write, and manage local files. Essential for any AI assistant that needs file access.",
+  "descriptionZh": "读取、写入和管理本地文件。任何需要文件访问的AI助手必备。",
+  "version": "1.2.0",
+  "runtime": "node",
+  "entry": "dist/index.js",
+  "repository": "https://github.com/modelcontextprotocol/servers",
+  "homepage": "https://modelcontextprotocol.io",
+  "license": "MIT",
+  "author": {
+    "name": "Anthropic",
+    "url": "https://anthropic.com"
+  },
+  "category": "filesystem",
+  "tools": [
+    "read_file",
+    "write_file",
+    "list_directory",
+    "create_directory",
+    "delete_file",
+    "move_file"
+  ],
+  "resources": [],
+  "prompts": [],
+  "permissions": [
+    "filesystem:read",
+    "filesystem:write"
+  ],
+  "env": [],
+  "clients": ["claude-desktop", "cursor", "openclaw"],
+  "tags": ["files", "local", "essential"]
+}
